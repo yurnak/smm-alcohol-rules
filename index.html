@@ -206,5 +206,5 @@ try{localStorage.setItem('guide-language',lang)}catch(e){}
 }
 document.querySelectorAll('.language-choice').forEach(b=>b.onclick=()=>setLanguage(b.dataset.lang));
 let saved='uk';try{saved=localStorage.getItem('guide-language')||'uk'}catch(e){}
-setLanguage(saved==='pl'?'pl':'uk');
+const param=new URLSearchParams(location.search).get('lang');setLanguage(param==='pl'?'pl':saved==='pl'?'pl':'uk');
 })();</script></body></html>
